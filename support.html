@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Stackly Digital Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #3b82f6;
+            --accent-color: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 { font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            color: var(--text-main); 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .logo i { color: var(--primary-color); }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 2rem; 
+            list-style: none; 
+            align-items: center; 
+        }
+        
+        .nav-links a { 
+            color: var(--text-main); 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover { 
+            color: var(--primary-color); 
+        }
+        
+        .menu-toggle { 
+            display: none; 
+            cursor: pointer; 
+            font-size: 1.8rem; 
+            color: var(--text-main); 
+            background: none;
+            border: none;
+            padding: 10px;
+        }
+ .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+         .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('support.webp') center/cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 3rem 5%;
+            margin-bottom: 4rem;
+        }
+        
+        .support-card {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .support-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .support-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .support-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        
+        .contact-info:hover {
+            color: var(--primary-color);
+        }
+
+        .faq-section {
+            padding: 6rem 5%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .accordion-item {
+            background: var(--surface-color);
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .accordion-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            color: var(--text-muted);
+        }
+        
+        .accordion-item.active .accordion-content {
+            padding: 1.5rem;
+            max-height: 1000px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-header i {
+            transition: transform 0.3s;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background: #0b1120;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .glow-orb { 
+            position: fixed; 
+            border-radius: 50%; 
+            filter: blur(80px); 
+            z-index: -1; 
+            opacity: 0.3; 
+        }
+        .orb-1 { top: 10%; left: -5%; width: 300px; height: 300px; background: var(--primary-color); }
+        .orb-2 { top: 40%; right: -5%; width: 400px; height: 400px; background: #8b5cf6; }
+
+        @media (max-width: 900px) {
+            nav { padding: 1rem 3%; flex-wrap: wrap; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translateX(-100%);
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(135deg, #0b1120 0%, #111827 100%);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 100px 20px 50px 20px;
+                gap: 1.5rem;
+                transition: transform 0.4s;
+                z-index: 1001;
+            }
+            .nav-links.active { transform: translateX(0); }
+            .hero { padding: 120px 3% 60px; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+        }
+    
+        .nav-logo-img { width: 150px; height: 60px; object-fit: contain; object-position: left center; margin: 0; }
+        .nav-buttons { display: flex; align-items: center; gap: 1rem; }
+        .mobile-nav-buttons { display: none; width: 100%; }
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            font-size: 1rem;
+        }
+        
+        .btn::after {
+            content: "";
+            background: rgba(255, 255, 255, 0.3);
+            display: block;
+            position: absolute;
+            border-radius: 50%;
+            padding-top: 240%;
+            padding-left: 240%;
+            margin-top: -120%;
+            margin-left: -120%;
+            opacity: 0;
+            transition: all 0.8s;
+        }
+        .btn:active::after {
+            padding: 0;
+            margin: 0;
+            opacity: 1;
+            transition: 0s;
+        }
+
+        .btn-outline { border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+        .btn-primary { background: var(--primary-color); color: #fff; border: 2px solid var(--primary-color); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        .btn-primary:hover { background: #2563eb; border-color: #2563eb; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6); }
+
+    </style>
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo"><img src="stackly.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="accounts.html">Accounts</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="loans.html">Loans</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="support.html">Support</a></li>
+            <li class="mobile-nav-buttons">
+                <a href="login.html" class="btn btn-outline" style="width: 100%; margin-bottom: 1rem; margin-right: 0; text-align: center; display: block;">Login</a>
+                <a href="accounts.html" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">Open Account</a>
+            </li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="accounts.html" class="btn btn-primary">Open Account</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>Support & Help</h1>
+            <p>We're here to help! Contact our support team or find answers to frequently asked questions.</p>
+        </div>
+    </section>
+
+    <section class="support-grid">
+        <div class="support-card">
+            <div class="support-icon"><i class="fas fa-phone"></i></div>
+            <h3>Phone Support</h3>
+            <p>Call our customer service team available 24/7 for immediate assistance</p>
+            <a href="tel:1800123456" class="contact-info">1-800-123-456</a>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">Available in 15+ languages</p>
+        </div>
+
+        <div class="support-card">
+            <div class="support-icon"><i class="fas fa-envelope"></i></div>
+            <h3>Email Support</h3>
+            <p>Send us an email and we'll respond within 24 hours or less</p>
+            <a href="mailto:support@stacklybank.com" class="contact-info">support@stacklybank.com</a>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">Average response time: 2 hours</p>
+        </div>
+
+        <div class="support-card">
+            <div class="support-icon"><i class="fas fa-comments"></i></div>
+            <h3>Live Chat</h3>
+            <p>Chat with our support team instantly in real-time through the app or website</p>
+            <a href="#" class="contact-info">Start Chat Now</a>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">Instant responses from AI + human agents</p>
+        </div>
+
+        <div class="support-card">
+            <div class="support-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Visit Us</h3>
+            <p>Find our nearest branch and visit us for face-to-face assistance</p>
+            <a href="#" class="contact-info">Find Branches (500+ locations)</a>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">Hours: 9:00 AM - 6:00 PM (Mon-Sat)</p>
+        </div>
+
+        <div class="support-card">
+            <div class="support-icon"><i class="fas fa-video"></i></div>
+            <h3>Video Consultation</h3>
+            <p>Schedule a video call with our banking specialist for expert guidance</p>
+            <a href="#" class="contact-info">Schedule Call</a>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">Free consultations available</p>
+        </div>
+
+        <div class="support-card">
+            <div class="support-icon"><i class="fas fa-whatsapp" style="color: #25d366;"></i></div>
+            <h3>WhatsApp Support</h3>
+            <p>Message us on WhatsApp for quick answers and instant help</p>
+            <a href="#" class="contact-info">Send WhatsApp</a>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">⏱️ Response within 5 minutes</p>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>How do I open an account?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                Opening an account with Stackly Bank is simple! You can apply online through our website or mobile app. You'll need your government-issued ID, PAN card, and proof of address. The entire process takes just 10 minutes.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>What are the minimum balance requirements?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                Different account types have different requirements. Savings accounts require a minimum balance of ₹1,000, Student accounts have zero balance requirement, and Premium accounts require ₹10,00,000. Check the specific account type for details.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>How can I apply for a loan?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                You can apply for a loan online through our website or mobile app. Fill in your details, select the loan type, and submit your documents. Our team will review your application and contact you within 24 hours with approval status.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>Is my money safe in Stackly Bank?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                Yes, your money is completely safe. Stackly Bank is FDIC insured and uses industry-leading security protocols. All transactions are encrypted and your personal information is protected with multi-layer security.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>How do I transfer money to another account?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                You can transfer money using our mobile app, website, or at any branch. For online transfers, simply enter the recipient's account details and the amount. Transfers usually complete within 1-2 business days for domestic transfers.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>What are the charges for international transfers?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                International transfer charges vary based on the amount and destination country. Typically, we charge a flat fee of ₹500-₹1000 plus competitive foreign exchange rates. Premium account holders get reduced rates.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>Can I close my account online?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                Yes, you can request account closure through our mobile app or website. Make sure you have zero balance and no pending transactions. Once approved, your account will be closed within 5-7 business days.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <span>What should I do if I lost my debit card?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                Contact us immediately through the app or call our 24/7 hotline to block your card. We'll issue a replacement card within 3-5 business days. You can order a new card online or visit your nearest branch.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Stackly Bank. All rights reserved. | <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: var(--primary-color); text-decoration: none;">Terms of Service</a></p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.closest('.accordion-item');
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.accordion-item').forEach(el => {
+                    el.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

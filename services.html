@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Stackly Digital Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #3b82f6;
+            --accent-color: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 { font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+
+        /* Advanced Animations */
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            color: var(--text-main); 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .logo i { color: var(--primary-color); }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 2rem; 
+            list-style: none; 
+            align-items: center; 
+        }
+        
+        .nav-links a { 
+            color: var(--text-main); 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover { 
+            color: var(--primary-color); 
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn:hover { 
+            background: #2563eb; 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6);
+        }
+
+        .menu-toggle { 
+            display: none; 
+            cursor: pointer; 
+            font-size: 1.8rem; 
+            color: var(--text-main); 
+            background: none;
+            border: none;
+            padding: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('services.webp') center/cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            animation: slideUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Services Grid */
+        .services { 
+            padding: 8rem 5%; 
+            text-align: center; 
+        }
+        
+        .services h2 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .services > p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+        
+        .service-card {
+            background: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: left;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card.active { 
+            animation: slideInFromLeft 0.6s ease forwards;
+        }
+
+        .service-card:nth-child(2) { animation-delay: 0.1s; }
+        .service-card:nth-child(3) { animation-delay: 0.2s; }
+        .service-card:nth-child(4) { animation-delay: 0.3s; }
+        .service-card:nth-child(5) { animation-delay: 0.4s; }
+        .service-card:nth-child(6) { animation-delay: 0.5s; }
+        .service-card:nth-child(7) { animation-delay: 0.6s; }
+        .service-card:nth-child(8) { animation-delay: 0.7s; }
+        .service-card:nth-child(9) { animation-delay: 0.8s; }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: var(--primary-color);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .service-card:hover .service-icon {
+            animation: pulse 0.6s ease-in-out infinite;
+        }
+        
+        .service-card h3 { 
+            font-size: 1.5rem; 
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p { 
+            color: var(--text-muted); 
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b1120;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .glow-orb { 
+            position: fixed; 
+            border-radius: 50%; 
+            filter: blur(80px); 
+            z-index: -1; 
+            opacity: 0.3; 
+        }
+        .orb-1 { top: 10%; left: -5%; width: 300px; height: 300px; background: var(--primary-color); }
+        .orb-2 { top: 40%; right: -5%; width: 400px; height: 400px; background: #8b5cf6; }
+
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 900px) {
+            nav { padding: 1rem 3%; flex-wrap: wrap; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translateX(-100%);
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(135deg, #0b1120 0%, #111827 100%);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 100px 20px 50px 20px;
+                gap: 1.5rem;
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 1001;
+            }
+            .nav-links.active { transform: translateX(0); }
+            .hero { padding: 120px 3% 60px; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+        }
+    
+        .nav-logo-img { width: 150px; height: 60px; object-fit: contain; object-position: left center; margin: 0; }
+        .nav-buttons { display: flex; align-items: center; gap: 1rem; }
+        .mobile-nav-buttons { display: none; width: 100%; }
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            font-size: 1rem;
+        }
+        
+        .btn::after {
+            content: "";
+            background: rgba(255, 255, 255, 0.3);
+            display: block;
+            position: absolute;
+            border-radius: 50%;
+            padding-top: 240%;
+            padding-left: 240%;
+            margin-top: -120%;
+            margin-left: -120%;
+            opacity: 0;
+            transition: all 0.8s;
+        }
+        .btn:active::after {
+            padding: 0;
+            margin: 0;
+            opacity: 1;
+            transition: 0s;
+        }
+
+        .btn-outline { border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+        .btn-primary { background: var(--primary-color); color: #fff; border: 2px solid var(--primary-color); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        .btn-primary:hover { background: #2563eb; border-color: #2563eb; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6); }
+
+    </style>
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo"><img src="stackly.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="accounts.html">Accounts</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="loans.html">Loans</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="support.html">Support</a></li>
+            <li class="mobile-nav-buttons">
+                <a href="login.html" class="btn btn-outline" style="width: 100%; margin-bottom: 1rem; margin-right: 0; text-align: center; display: block;">Login</a>
+                <a href="accounts.html" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">Open Account</a>
+            </li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="accounts.html" class="btn btn-primary">Open Account</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Our Services</h1>
+            <p>Explore comprehensive banking solutions designed for your financial needs. From everyday transactions to wealth management, we've got you covered.</p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services">
+        <h2>Banking Services</h2>
+        <p>Choose from our wide range of services tailored to meet your financial goals</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-exchange-alt"></i></div>
+                <h3>Money Transfer</h3>
+                <p>Send money instantly to anyone, anywhere in the world with competitive rates and secure transactions.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ 50+ Countries</strong> | <strong>Instant</strong> | <strong>Low Fees</strong></p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>Payment Solutions</h3>
+                <p>Accept payments online with our cutting-edge payment gateway. Easy integration and low transaction fees.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ 0.99% Fees</strong> | <strong>API Ready</strong> | <strong>24/7</strong></p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-piggy-bank"></i></div>
+                <h3>Savings Plans</h3>
+                <p>Grow your wealth with our high-yield savings accounts and investment products with guaranteed returns.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ 6.5% p.a.</strong> | <strong>Safe</strong> | <strong>FDIC Insured</strong></p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Investment Advisory</h3>
+                <p>Get expert advice on stock market investments, mutual funds, and portfolio management from seasoned professionals.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ Expert Team</strong> | <strong>Free Consultation</strong> | <strong>Proven Returns</strong></p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Loan Services</h3>
+                <p>Access quick loans with flexible terms, competitive interest rates, and minimal documentation requirements.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ 5 Min Approval</strong> | <strong>Low Rates</strong> | <strong>Flexible EMI</strong></p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Security & Insurance</h3>
+                <p>Protect your assets with comprehensive insurance coverage and advanced security features for peace of mind.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ 24/7 Protection</strong> | <strong>Claims Support</strong> | <strong>Zero Deductible</strong></p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Mobile Banking</h3>
+                <p>Bank on the go with our user-friendly mobile app. Check balances, transfer funds, and pay bills anytime, anywhere.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ iOS & Android</strong> | <strong>Biometric Login</strong> | <strong>Instant Alerts</strong></p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-headset"></i></div>
+                <h3>Customer Support</h3>
+                <p>24/7 customer support via phone, email, and chat. Our dedicated team is always here to help you.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ 24/7 Support</strong> | <strong>Multi-language</strong> | <strong>Instant Response</strong></p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-globe"></i></div>
+                <h3>International Banking</h3>
+                <p>Access international banking services with multi-currency accounts and cross-border transaction capabilities.</p>
+                <p style="font-size: 0.9rem; color: var(--accent-color);"><strong>✓ 140+ Currencies</strong> | <strong>SWIFT</strong> | <strong>Competitive Rates</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section style="padding: 8rem 5%; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1)); position: relative; overflow: hidden;">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Why Choose Stackly Bank?</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; padding: 2rem; animation: scaleUp 0.6s ease forwards; opacity: 0;" class="feature-item">
+                <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"><i class="fas fa-bolt"></i></div>
+                <h3>Lightning Fast</h3>
+                <p style="color: var(--text-muted);">Transactions completed in seconds, not days. Real-time updates on all your accounts.</p>
+            </div>
+            <div style="text-align: center; padding: 2rem; animation: scaleUp 0.6s ease forwards; opacity: 0; animation-delay: 0.1s;" class="feature-item">
+                <div style="font-size: 3rem; color: var(--accent-color); margin-bottom: 1rem;"><i class="fas fa-lock"></i></div>
+                <h3>Bank-Grade Security</h3>
+                <p style="color: var(--text-muted);">Military-grade encryption protects your data. FDIC insured up to $250,000.</p>
+            </div>
+            <div style="text-align: center; padding: 2rem; animation: scaleUp 0.6s ease forwards; opacity: 0; animation-delay: 0.2s;" class="feature-item">
+                <div style="font-size: 3rem; color: #10b981; margin-bottom: 1rem;"><i class="fas fa-dollar-sign"></i></div>
+                <h3>Zero Fees</h3>
+                <p style="color: var(--text-muted);">No hidden charges. Transparent pricing on all services with no surprise fees.</p>
+            </div>
+            <div style="text-align: center; padding: 2rem; animation: scaleUp 0.6s ease forwards; opacity: 0; animation-delay: 0.3s;" class="feature-item">
+                <div style="font-size: 3rem; color: #f59e0b; margin-bottom: 1rem;"><i class="fas fa-headset"></i></div>
+                <h3>24/7 Support</h3>
+                <p style="color: var(--text-muted);">Our expert team is always available to help you, day or night, every day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section style="padding: 8rem 5%; background: var(--bg-color);">
+        <h2 style="text-align: center; margin-bottom: 3rem;">How It Works</h2>
+        
+        <div style="max-width: 1000px; margin: 0 auto; position: relative;">
+            <div style="position: absolute; left: 50%; top: 50px; width: 2px; height: calc(100% - 100px); background: linear-gradient(to bottom, var(--primary-color), transparent); transform: translateX(-50%);"></div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; position: relative; z-index: 2;">
+                <div style="text-align: right; padding: 2rem; animation: slideInFromLeft 0.8s ease forwards; opacity: 0;">
+                    <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; position: relative;">
+                        <div style="position: absolute; right: -30px; top: 50%; transform: translateY(-50%); width: 60px; height: 60px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; color: white; box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);">1</div>
+                        <h3>Sign Up</h3>
+                        <p style="color: var(--text-muted); margin-top: 0.5rem;">Create your account in just 2 minutes. All you need is your email and ID.</p>
+                    </div>
+                </div>
+                
+                <div style="padding: 2rem; animation: slideInFromRight 0.8s ease forwards; opacity: 0; animation-delay: 0.2s;">
+                    <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; position: relative;">
+                        <div style="position: absolute; left: -30px; top: 50%; transform: translateY(-50%); width: 60px; height: 60px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; color: white; box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);">2</div>
+                        <h3>Verify Identity</h3>
+                        <p style="color: var(--text-muted); margin-top: 0.5rem;">Quick verification using your documents. KYC compliant and secure.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: right; padding: 2rem; animation: slideInFromLeft 0.8s ease forwards; opacity: 0; animation-delay: 0.4s;">
+                    <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; position: relative;">
+                        <div style="position: absolute; right: -30px; top: 50%; transform: translateY(-50%); width: 60px; height: 60px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; color: white; box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);">3</div>
+                        <h3>Fund Account</h3>
+                        <p style="color: var(--text-muted); margin-top: 0.5rem;">Add funds via bank transfer, card, or wallet in seconds.</p>
+                    </div>
+                </div>
+
+                <div style="padding: 2rem; animation: slideInFromRight 0.8s ease forwards; opacity: 0; animation-delay: 0.6s;">
+                    <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; position: relative;">
+                        <div style="position: absolute; left: -30px; top: 50%; transform: translateY(-50%); width: 60px; height: 60px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; color: white; box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);">4</div>
+                        <h3>Start Banking</h3>
+                        <p style="color: var(--text-muted); margin-top: 0.5rem;">Enjoy all our services with full access to your digital bank.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="padding: 6rem 5%; background: linear-gradient(90deg, var(--primary-color), #8b5cf6); text-align: center;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+            <div style="animation: scaleUp 0.8s ease forwards; opacity: 0;">
+                <div style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">2M+</div>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">Active Customers</p>
+            </div>
+            <div style="animation: scaleUp 0.8s ease forwards; opacity: 0; animation-delay: 0.1s;">
+                <div style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">$50B+</div>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">Transactions Processed</p>
+            </div>
+            <div style="animation: scaleUp 0.8s ease forwards; opacity: 0; animation-delay: 0.2s;">
+                <div style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">150+</div>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">Countries Served</p>
+            </div>
+            <div style="animation: scaleUp 0.8s ease forwards; opacity: 0; animation-delay: 0.3s;">
+                <div style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 0.5rem;">99.9%</div>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">Uptime Guarantee</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Stackly Bank. All rights reserved. | <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: var(--primary-color); text-decoration: none;">Terms of Service</a></p>
+    </footer>
+
+    <script src="common.js"></script>
+</body>
+</html>

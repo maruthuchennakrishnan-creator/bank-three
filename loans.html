@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loans - Stackly Digital Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #3b82f6;
+            --accent-color: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 { font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            color: var(--text-main); 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .logo i { color: var(--primary-color); }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 2rem; 
+            list-style: none; 
+            align-items: center; 
+        }
+        
+        .nav-links a { 
+            color: var(--text-main); 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover { 
+            color: var(--primary-color); 
+        }
+        
+        .menu-toggle { 
+            display: none; 
+            cursor: pointer; 
+            font-size: 1.8rem; 
+            color: var(--text-main); 
+            background: none;
+            border: none;
+            padding: 10px;
+        }
+
+      .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+         .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('loan.webp') center/cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .loans-section { 
+            padding: 6rem 5%; 
+        }
+        
+        .loans-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .loans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .loan-card {
+            background: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .loan-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .loan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .loan-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        .loan-details {
+            background: rgba(255,255,255,0.02);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .loan-details div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+        
+        .loan-details div:last-child {
+            margin-bottom: 0;
+        }
+        
+        .loan-details label {
+            color: var(--text-muted);
+        }
+        
+        .loan-details strong {
+            color: var(--accent-color);
+        }
+        
+        .loan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            border-color: var(--primary-color);
+        }
+        
+        .apply-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+            padding: 3rem 5%;
+            margin-top: 4rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 4rem 5%;
+        }
+        
+        .info-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .info-section p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+footer {
+            background: #0b1120;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+
+        .glow-orb { 
+            position: fixed; 
+            border-radius: 50%; 
+            filter: blur(80px); 
+            z-index: -1; 
+            opacity: 0.3; 
+        }
+        .orb-1 { top: 10%; left: -5%; width: 300px; height: 300px; background: var(--primary-color); }
+        .orb-2 { top: 40%; right: -5%; width: 400px; height: 400px; background: #8b5cf6; }
+
+        @media (max-width: 900px) {
+            nav { padding: 1rem 3%; flex-wrap: wrap; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translateX(-100%);
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(135deg, #0b1120 0%, #111827 100%);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 100px 20px 50px 20px;
+                gap: 1.5rem;
+                transition: transform 0.4s;
+                z-index: 1001;
+            }
+            .nav-links.active { transform: translateX(0); }
+            .hero { padding: 120px 3% 60px; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+        }
+    
+        .nav-logo-img { width: 150px; height: 60px; object-fit: contain; object-position: left center; margin: 0; }
+        .nav-buttons { display: flex; align-items: center; gap: 1rem; }
+        .mobile-nav-buttons { display: none; width: 100%; }
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            font-size: 1rem;
+        }
+        
+        .btn::after {
+            content: "";
+            background: rgba(255, 255, 255, 0.3);
+            display: block;
+            position: absolute;
+            border-radius: 50%;
+            padding-top: 240%;
+            padding-left: 240%;
+            margin-top: -120%;
+            margin-left: -120%;
+            opacity: 0;
+            transition: all 0.8s;
+        }
+        .btn:active::after {
+            padding: 0;
+            margin: 0;
+            opacity: 1;
+            transition: 0s;
+        }
+
+        .btn-outline { border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+        .btn-primary { background: var(--primary-color); color: #fff; border: 2px solid var(--primary-color); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        .btn-primary:hover { background: #2563eb; border-color: #2563eb; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6); }
+
+    </style>
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo"><img src="stackly.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="accounts.html">Accounts</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="loans.html">Loans</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="support.html">Support</a></li>
+            <li class="mobile-nav-buttons">
+                <a href="login.html" class="btn btn-outline" style="width: 100%; margin-bottom: 1rem; margin-right: 0; text-align: center; display: block;">Login</a>
+                <a href="accounts.html" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">Open Account</a>
+            </li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="accounts.html" class="btn btn-primary">Open Account</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>Flexible Loans</h1>
+            <p>Quick, flexible, and affordable loans tailored to your needs. Apply online in minutes and get instant approval.</p>
+        </div>
+    </section>
+
+    <section class="loans-section">
+        <h2>Loan Options</h2>
+        
+        <div class="loans-grid">
+            <div class="loan-card">
+                <div class="loan-icon"><i class="fas fa-home"></i></div>
+                <h3>Home Loan</h3>
+                <p>Finance your dream home with our competitive home loan options.</p>
+                <div class="loan-details">
+                    <div>
+                        <label>Interest Rate:</label>
+                        <strong>7.5% - 8.5% p.a.</strong>
+                    </div>
+                    <div>
+                        <label>Loan Amount:</label>
+                        <strong>₹25 Lakhs - ₹3 Cr</strong>
+                    </div>
+                    <div>
+                        <label>Tenure:</label>
+                        <strong>5 to 30 years</strong>
+                    </div>
+                    <div>
+                        <label>Processing Fee:</label>
+                        <strong>Waived for 1st time buyers</strong>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--accent-color); margin-top: 1rem;"><strong>✓ Free home valuation  ✓ Easy documentation  ✓ Quick disbursal</strong></p>
+                <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+            </div>
+
+            <div class="loan-card">
+                <div class="loan-icon"><i class="fas fa-car"></i></div>
+                <h3>Car Loan</h3>
+                <p>Drive home your dream car with flexible car loan options.</p>
+                <div class="loan-details">
+                    <div>
+                        <label>Interest Rate:</label>
+                        <strong>9.5% - 10.5% p.a.</strong>
+                    </div>
+                    <div>
+                        <label>Loan Amount:</label>
+                        <strong>₹1 Lakh - ₹50 Lakhs</strong>
+                    </div>
+                    <div>
+                        <label>Tenure:</label>
+                        <strong>1 to 7 years</strong>
+                    </div>
+                    <div>
+                        <label>Processing Time:</label>
+                        <strong>Same-day approval available</strong>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--accent-color); margin-top: 1rem;"><strong>✓ 100% finance  ✓ No hidden charges  ✓ Flexible EMI</strong></p>
+                <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+            </div>
+
+            <div class="loan-card">
+                <div class="loan-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Education Loan</h3>
+                <p>Invest in your education with affordable education loans.</p>
+                <div class="loan-details">
+                    <div>
+                        <label>Interest Rate:</label>
+                        <strong>6.5% - 7.5% p.a.</strong>
+                    </div>
+                    <div>
+                        <label>Loan Amount:</label>
+                        <strong>₹5 Lakhs - ₹2 Cr</strong>
+                    </div>
+                    <div>
+                        <label>Tenure:</label>
+                        <strong>5 to 15 years</strong>
+                    </div>
+                    <div>
+                        <label>Moratorium Period:</label>
+                        <strong>1 year after completion of studies</strong>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--accent-color); margin-top: 1rem;"><strong>✓ Coverage in India & Abroad  ✓ Flexible repayment  ✓ No collateral</strong></p>
+                <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+            </div>
+
+            <div class="loan-card">
+                <div class="loan-icon"><i class="fas fa-building"></i></div>
+                <h3>Business Loan</h3>
+                <p>Grow your business with our flexible business loan solutions.</p>
+                <div class="loan-details">
+                    <div>
+                        <label>Interest Rate:</label>
+                        <strong>10.5% - 12% p.a.</strong>
+                    </div>
+                    <div>
+                        <label>Loan Amount:</label>
+                        <strong>₹1 Lakh - ₹1 Cr</strong>
+                    </div>
+                    <div>
+                        <label>Tenure:</label>
+                        <strong>1 to 10 years</strong>
+                    </div>
+                    <div>
+                        <label>Approval:</label>
+                        <strong>24-48 hours with GST records</strong>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--accent-color); margin-top: 1rem;"><strong>✓ Zero collateral  ✓ Quick disbursement  ✓ Easy documentation</strong></p>
+                <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+            </div>
+
+            <div class="loan-card">
+                <div class="loan-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Personal Loan</h3>
+                <p>Quick personal loans for any purpose without collateral.</p>
+                <div class="loan-details">
+                    <div>
+                        <label>Interest Rate:</label>
+                        <strong>11% - 13% p.a.</strong>
+                    </div>
+                    <div>
+                        <label>Loan Amount:</label>
+                        <strong>₹10,000 - ₹50 Lakhs</strong>
+                    </div>
+                    <div>
+                        <label>Tenure:</label>
+                        <strong>1 to 7 years</strong>
+                    </div>
+                    <div>
+                        <label>Disbursement:</label>
+                        <strong>15 minutes after approval</strong>
+                        <br>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--accent-color); margin-top: 1rem;"><strong>✓ Online application  ✓ Instant approval  ✓ Instant disbursement</strong></p>
+                <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+            </div>
+
+            <div class="loan-card">
+                <div class="loan-icon"><i class="fas fa-coins"></i></div>
+                <h3>Gold Loan</h3>
+                <p>Quick loans against your gold at competitive rates.</p>
+                <div class="loan-details">
+                    <div>
+                        <label>Interest Rate:</label>
+                        <strong>8% - 10% p.a.</strong>
+                    </div>
+                    <div>
+                        <label>Loan Amount:</label>
+                        <strong>₹5,000 - ₹25 Lakhs</strong>
+                    </div>
+                    <div>
+                        <label>Tenure:</label>
+                        <strong>6 months - 3 years</strong>
+                    </div>
+                    <div>
+                        <label>LTV Ratio:</label>
+                        <strong>Up to 95% of gold value</strong>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--accent-color); margin-top: 1rem;"><strong>✓ Safe storage  ✓ Insurance covered  ✓ Instant cash</strong></p>
+                <br>
+                <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h3>Why Choose Our Loans?</h3>
+        <p>Fast approval process, minimal documentation, flexible repayment options, and transparent pricing. Get funded quickly without any hidden charges.</p>
+    </section>
+
+    <!-- Loan Process Section -->
+    <section style="padding: 6rem 5%; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Loan Approval Process</h2>
+        
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; text-align: center; position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem;">1</div>
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Apply Online</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Fill a simple online application form with your basic details and loan requirement.</p>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-color);">⏱️ <strong>5 minutes</strong></p>
+                </div>
+
+                <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; text-align: center; position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem;">2</div>
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Submit Documents</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Upload required documents (ID, income proof, address proof) through the app.</p>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-color);">✓ <strong>No office visit</strong></p>
+                </div>
+
+                <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; text-align: center; position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem;">3</div>
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Get Approval</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Our team reviews and approves your application with a final decision.</p>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-color);">⚡ <strong>24-48 hours</strong></p>
+                </div>
+
+                <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; text-align: center; position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem;">4</div>
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Sign Agreement</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">E-sign loan agreement and accept terms & conditions digitally.</p>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-color);">📱 <strong>Digital signing</strong></p>
+                </div>
+
+                <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; text-align: center; position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem;">5</div>
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Get Funds</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Funds transferred to your bank account instantly after verification.</p>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-color);">💰 <strong>Same-day disbursement</strong></p>
+                </div>
+
+                <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; text-align: center; position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.5rem;">6</div>
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Start Repayment</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Easy EMI deductions from your account. Track payments anytime.</p>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-color);">📊 <strong>Flexible EMI options</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Section -->
+    <section style="padding: 6rem 5%; background: var(--bg-color);">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Eligibility Criteria</h2>
+        
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; border-top: 3px solid var(--primary-color);">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Age</h3>
+                <p style="color: var(--text-muted);">Minimum 21 years, Maximum 60 years (varies by loan type)</p>
+            </div>
+
+            <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; border-top: 3px solid var(--accent-color);">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Income</h3>
+                <p style="color: var(--text-muted);">Minimum monthly income ₹15,000. No upper limit. Salaried & self-employed eligible.</p>
+            </div>
+
+            <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; border-top: 3px solid #f59e0b;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Credit Score</h3>
+                <p style="color: var(--text-muted);">Minimum CIBIL score 650. Special schemes for score 600+.</p>
+            </div>
+
+            <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; border-top: 3px solid #10b981;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Employment</h3>
+                <p style="color: var(--text-muted);">Minimum 6 months in current employment. 2 years in current business.</p>
+            </div>
+
+            <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; border-top: 3px solid #8b5cf6;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Documentation</h3>
+                <p style="color: var(--text-muted);">KYC compliant ID, Proof of Address, Last 3 months salary slips or bank statements.</p>
+            </div>
+
+            <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; border-top: 3px solid #ec4899;">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Citizenship</h3>
+                <p style="color: var(--text-muted);">Indian citizen or registered resident. NRI candidates welcome with proper documentation.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Stackly Bank. All rights reserved. | <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: var(--primary-color); text-decoration: none;">Terms of Service</a></p>
+    </footer>
+
+    <script src="common.js"></script>
+</body>
+</html>

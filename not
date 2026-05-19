@@ -1,0 +1,34 @@
+ <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-wallet"></i> Stackly</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Your trusted partner in digital banking and financial growth.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="index.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="support.html">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="accounts.html">Accounts</a></li>
+                    <li><a href="cards.html">Cards</a></li>
+                    <li><a href="loans.html">Loans</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact & Follow</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Connect with us on social media</p>
+                <div class="social-icons">
+                    <a href="404.html" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="404.html" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="404.html" class="social-icon" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="404.html" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>

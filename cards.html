@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Cards - Stackly Digital Banking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #3b82f6;
+            --accent-color: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 { font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            color: var(--text-main); 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .logo i { color: var(--primary-color); }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 2rem; 
+            list-style: none; 
+            align-items: center; 
+        }
+        
+        .nav-links a { 
+            color: var(--text-main); 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover { 
+            color: var(--primary-color); 
+        }
+        
+        .menu-toggle { 
+            display: none; 
+            cursor: pointer; 
+            font-size: 1.8rem; 
+            color: var(--text-main); 
+            background: none;
+            border: none;
+            padding: 10px;
+        }
+  .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+         .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('loan.webp') center/cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .cards-section { 
+            padding: 6rem 5%; 
+        }
+        
+        .cards-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card-item {
+            background: var(--surface-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .card-preview {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.8);
+            position: relative;
+        }
+        
+        .card-preview.gold {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+        }
+        
+        .card-preview.platinum {
+            background: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
+        }
+        
+        .card-preview.black {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+        }
+        
+        .card-content {
+            padding: 2rem;
+        }
+        
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .card-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .card-features {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-features li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        
+        .card-features i {
+            color: var(--accent-color);
+        }
+        
+        .card-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .apply-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #0b1120;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .glow-orb { 
+            position: fixed; 
+            border-radius: 50%; 
+            filter: blur(80px); 
+            z-index: -1; 
+            opacity: 0.3; 
+        }
+        .orb-1 { top: 10%; left: -5%; width: 300px; height: 300px; background: var(--primary-color); }
+        .orb-2 { top: 40%; right: -5%; width: 400px; height: 400px; background: #8b5cf6; }
+
+        @media (max-width: 900px) {
+            nav { padding: 1rem 3%; flex-wrap: wrap; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translateX(-100%);
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(135deg, #0b1120 0%, #111827 100%);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 100px 20px 50px 20px;
+                gap: 1.5rem;
+                transition: transform 0.4s;
+                z-index: 1001;
+            }
+            .nav-links.active { transform: translateX(0); }
+            .hero { padding: 120px 3% 60px; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+        }
+    
+        .nav-logo-img { width: 150px; height: 60px; object-fit: contain; object-position: left center; margin: 0; }
+        .nav-buttons { display: flex; align-items: center; gap: 1rem; }
+        .mobile-nav-buttons { display: none; width: 100%; }
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            font-size: 1rem;
+        }
+        
+        .btn::after {
+            content: "";
+            background: rgba(255, 255, 255, 0.3);
+            display: block;
+            position: absolute;
+            border-radius: 50%;
+            padding-top: 240%;
+            padding-left: 240%;
+            margin-top: -120%;
+            margin-left: -120%;
+            opacity: 0;
+            transition: all 0.8s;
+        }
+        .btn:active::after {
+            padding: 0;
+            margin: 0;
+            opacity: 1;
+            transition: 0s;
+        }
+
+        .btn-outline { border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+        .btn-primary { background: var(--primary-color); color: #fff; border: 2px solid var(--primary-color); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        .btn-primary:hover { background: #2563eb; border-color: #2563eb; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.6); }
+
+    </style>
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo"><img src="stackly.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="accounts.html">Accounts</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="loans.html">Loans</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="support.html">Support</a></li>
+            <li class="mobile-nav-buttons">
+                <a href="login.html" class="btn btn-outline" style="width: 100%; margin-bottom: 1rem; margin-right: 0; text-align: center; display: block;">Login</a>
+                <a href="accounts.html" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">Open Account</a>
+            </li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="accounts.html" class="btn btn-primary">Open Account</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>Credit Cards</h1>
+            <p>Find the perfect credit card with exclusive rewards, cashback, and premium benefits tailored to your lifestyle.</p>
+        </div>
+    </section>
+
+    <section class="cards-section">
+        <h2>Our Card Collection</h2>
+        
+        <div class="cards-grid">
+            <div class="card-item">
+                <div class="card-preview"><i class="fas fa-credit-card"></i></div>
+                <div class="card-content">
+                    <h3>Cashback Card</h3>
+                    <p>Earn cashback on every purchase with our standard card.</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> 2% Cashback on all purchases</li>
+                        <li><i class="fas fa-check"></i> No Annual Fee</li>
+                        <li><i class="fas fa-check"></i> 45 Days 0% EMI</li>
+                        <li><i class="fas fa-check"></i> 24/7 Support</li>
+                        <li><i class="fas fa-check"></i> Digital wallet compatible</li>
+                        <li><i class="fas fa-check"></i> Contactless payments</li>
+                        <li><i class="fas fa-check"></i> Priority customer service</li>
+                    </ul>
+                    <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+                </div>
+            </div>
+
+            <div class="card-item">
+                <div class="card-preview gold"><i class="fas fa-star"></i></div>
+                <div class="card-content">
+                    <h3>Gold Card</h3>
+                    <p>Premium card with enhanced benefits and higher rewards.</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> 5% Cashback on shopping</li>
+                        <li><i class="fas fa-check"></i> Annual Fee ₹2,000 (waived on 2L+ spend)</li>
+                        <li><i class="fas fa-check"></i> Airport Lounge Access (6 visits)</li>
+                        <li><i class="fas fa-check"></i> Travel Insurance (₹2 Cr)</li>
+                        <li><i class="fas fa-check"></i> Welcome bonus ₹1,000</li>
+                        <li><i class="fas fa-check"></i> Birthday discount on dining</li>
+                    </ul>
+                    <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+                </div>
+            </div>
+
+            <div class="card-item">
+                <div class="card-preview platinum"><i class="fas fa-gem"></i></div>
+                <div class="card-content">
+                    <h3>Platinum Card</h3>
+                    <p>Exclusive card for high-spending customers with premium perks.</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> 7% Cashback on premium categories</li>
+                        <li><i class="fas fa-check"></i> Annual Fee ₹5,000 (waived on </li>
+                        <li><i class="fas fa-check"></i> Unlimited Airport Lounge Access</li>
+                        <li><i class="fas fa-check"></i> Concierge service 24/7</li>
+                        <li><i class="fas fa-check"></i> Complimentary hotel upgrades</li>
+                         <li><i class="fas fa-check"></i> Priority customer service</li>
+                        
+                    </ul>
+                    <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+                </div>
+            </div>
+
+            <div class="card-item">
+                <div class="card-preview black"><i class="fas fa-crown"></i></div>
+                <div class="card-content">
+                    <h3>Black Card</h3>
+                    <p>Elite card for VIP members with unmatched privileges.</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> 10% Cashback on all categories</li>
+                        <li><i class="fas fa-check"></i> Invitation Only (Minimum ₹50L net worth)</li>
+                        <li><i class="fas fa-check"></i> Private Banking access</li>
+                        <li><i class="fas fa-check"></i> Personal relationship manager</li>
+                        <li><i class="fas fa-check"></i> Complimentary concierge</li>
+                        <li><i class="fas fa-check"></i> VIP event invitations</li>
+                    </ul>
+                    <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+                </div>
+            </div>
+
+            <div class="card-item">
+                <div class="card-preview"><i class="fas fa-shopping-cart"></i></div>
+                <div class="card-content">
+                    <h3>Shopping Card</h3>
+                    <p>Perfect for retail enthusiasts with shopping rewards.</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> 10% on shopping & apparel</li>
+                        <li><i class="fas fa-check"></i> 2% on other purchases</li>
+                        <li><i class="fas fa-check"></i> Exclusive retail offers</li>
+                        <li><i class="fas fa-check"></i> Birthday bonus (₹500 voucher)</li>
+                        <li><i class="fas fa-check"></i> Free returns on online purchases</li>
+                        <li><i class="fas fa-check"></i> Partner discounts (1000+ stores)</li>
+                    </ul>
+                    <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+                </div>
+            </div>
+
+            <div class="card-item">
+                <div class="card-preview"><i class="fas fa-plane"></i></div>
+                <div class="card-content">
+                    <h3>Travel Card</h3>
+                    <p>Rewards for travelers with international benefits.</p>
+                    <ul class="card-features">
+                        <li><i class="fas fa-check"></i> 5% on travel & dining</li>
+                        <li><i class="fas fa-check"></i> 0% Forex markup</li>
+                        <li><i class="fas fa-check"></i> Travel insurance (₹5 Cr)</li>
+                        <li><i class="fas fa-check"></i> Global acceptance (190+ countries)</li>
+                        <li><i class="fas fa-check"></i> Free airport transfers</li>
+                        <li><i class="fas fa-check"></i> Travel assistance 24/7</li>
+                    </ul>
+                    <button class="apply-btn" onclick="window.location.href='404.html'">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Program Section -->
+    <section style="padding: 6rem 5%; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Stackly Rewards Program</h2>
+        
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <div style="background: var(--surface-color); padding: 2.5rem; border-radius: 15px; text-align: center; border-top: 3px solid var(--primary-color);">
+                    <div style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem;">🎁</div>
+                    <h3>Earn on Every Purchase</h3>
+                    <p style="color: var(--text-muted); margin: 1rem 0;">Get reward points on all your transactions. The more you spend, the more you earn!</p>
+                    <p style="font-size: 1.5rem; color: var(--accent-color); font-weight: 600;">1 Point = ₹1 Value</p>
+                </div>
+
+                <div style="background: var(--surface-color); padding: 2.5rem; border-radius: 15px; text-align: center; border-top: 3px solid var(--accent-color);">
+                    <div style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem;">⭐</div>
+                    <h3>Redeem Rewards</h3>
+                    <p style="color: var(--text-muted); margin: 1rem 0;">Redeem points on flights, hotels, shopping, or transfer to your bank account!</p>
+                    <p style="font-size: 1.5rem; color: var(--primary-color); font-weight: 600;">100+ Options</p>
+                </div>
+
+                <div style="background: var(--surface-color); padding: 2.5rem; border-radius: 15px; text-align: center; border-top: 3px solid #f59e0b;">
+                    <div style="font-size: 2.5rem; color: #f59e0b; margin-bottom: 1rem;">🏆</div>
+                    <h3>VIP Tiers</h3>
+                    <p style="color: var(--text-muted); margin: 1rem 0;">Unlock exclusive benefits as you reach higher tiers. Gold → Platinum → Black</p>
+                    <p style="font-size: 1.5rem; color: #10b981; font-weight: 600;">Better Benefits</p>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-color); padding: 2rem; border-radius: 15px; border-left: 4px solid var(--primary-color);">
+                <h4 style="color: white; margin-bottom: 1rem;">✨ Special Bonus Opportunities</h4>
+                <ul style="color: var(--text-muted); list-style: none;">
+                    <li style="margin-bottom: 0.5rem;">• 5x points on dining at partner restaurants</li>
+                    <li style="margin-bottom: 0.5rem;">• Double points during festival season</li>
+                    <li style="margin-bottom: 0.5rem;">• Birthday month bonus: 2x points</li>
+                    <li style="margin-bottom: 0.5rem;">• Milestone rewards on card anniversary</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Comparison Section -->
+    <section style="padding: 6rem 5%; background: var(--bg-color);">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Card Features Comparison</h2>
+        
+        <div style="max-width: 1200px; margin: 0 auto; overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; background: var(--surface-color); border-radius: 15px; overflow: hidden; font-size: 0.9rem;">
+                <thead>
+                    <tr style="background: linear-gradient(90deg, var(--primary-color), #8b5cf6);">
+                        <th style="padding: 1.2rem; text-align: left; color: white; font-weight: 600;">Feature</th>
+                        <th style="padding: 1.2rem; text-align: center; color: white; font-weight: 600; border-left: 1px solid rgba(255,255,255,0.1);">Cashback</th>
+                        <th style="padding: 1.2rem; text-align: center; color: white; font-weight: 600; border-left: 1px solid rgba(255,255,255,0.1);">Gold</th>
+                        <th style="padding: 1.2rem; text-align: center; color: white; font-weight: 600; border-left: 1px solid rgba(255,255,255,0.1);">Platinum</th>
+                        <th style="padding: 1.2rem; text-align: center; color: white; font-weight: 600; border-left: 1px solid rgba(255,255,255,0.1);">Black</th>
+                        <th style="padding: 1.2rem; text-align: center; color: white; font-weight: 600; border-left: 1px solid rgba(255,255,255,0.1);">Travel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 1.2rem; color: var(--text-main);">Annual Fee</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">Free</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">₹2,000</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">₹5,000</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">Invite Only</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">₹1,000</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 1.2rem; color: var(--text-main);">Cashback</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">2%</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">5%</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">7%</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">10%</td>
+                        <td style="padding: 1.2rem; text-align: center; color: var(--accent-color);">5% Travel</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 1.2rem; color: var(--text-main);">Lounge Access</td>
+                        <td style="padding: 1.2rem; text-align: center;">❌</td>
+                        <td style="padding: 1.2rem; text-align: center;">6 visits/year</td>
+                        <td style="padding: 1.2rem; text-align: center;">Unlimited</td>
+                        <td style="padding: 1.2rem; text-align: center;">Unlimited</td>
+                        <td style="padding: 1.2rem; text-align: center;">Unlimited</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 1.2rem; color: var(--text-main);">Travel Insurance</td>
+                        <td style="padding: 1.2rem; text-align: center;">❌</td>
+                        <td style="padding: 1.2rem; text-align: center;">₹2 Cr</td>
+                        <td style="padding: 1.2rem; text-align: center;">₹5 Cr</td>
+                        <td style="padding: 1.2rem; text-align: center;">Unlimited</td>
+                        <td style="padding: 1.2rem; text-align: center;">₹5 Cr</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1.2rem; color: var(--text-main);">Concierge Service</td>
+                        <td style="padding: 1.2rem; text-align: center;">❌</td>
+                        <td style="padding: 1.2rem; text-align: center;">❌</td>
+                        <td style="padding: 1.2rem; text-align: center;">✓ 24/7</td>
+                        <td style="padding: 1.2rem; text-align: center;">✓ Personal</td>
+                        <td style="padding: 1.2rem; text-align: center;">✓ 24/7</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="padding: 6rem 5%; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Card FAQs</h2>
+        
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div style="background: var(--surface-color); margin-bottom: 1rem; border-radius: 10px; overflow: hidden;">
+                <div style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+                    <span>How do I apply for a credit card?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div style="padding: 1.5rem; display: none; color: var(--text-muted);">
+                    You can apply online through our website or mobile app in just 5 minutes. Approval is instant in most cases!
+                </div>
+            </div>
+
+            <div style="background: var(--surface-color); margin-bottom: 1rem; border-radius: 10px; overflow: hidden;">
+                <div style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+                    <span>What is the credit limit?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div style="padding: 1.5rem; display: none; color: var(--text-muted);">
+                    Credit limits are based on your income, credit score, and employment status. It typically ranges from ₹10,000 to ₹10 Lakhs.
+                </div>
+            </div>
+
+            <div style="background: var(--surface-color); margin-bottom: 1rem; border-radius: 10px; overflow: hidden;">
+                <div style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+                    <span>How do I redeem my reward points?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div style="padding: 1.5rem; display: none; color: var(--text-muted);">
+                    Redeem points through our app or website on flights, hotels, shopping, or transfer directly to your bank account.
+                </div>
+            </div>
+
+            <div style="background: var(--surface-color); margin-bottom: 1rem; border-radius: 10px; overflow: hidden;">
+                <div style="padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+                    <span>Is there an annual renewal fee?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div style="padding: 1.5rem; display: none; color: var(--text-muted);">
+                    Yes, most cards have an annual fee, but it can be waived if you achieve the minimum spending limit during the year.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Stackly Bank. All rights reserved. | <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: var(--primary-color); text-decoration: none;">Terms of Service</a></p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('[style*="background: var(--surface-color)"]').forEach(item => {
+            const header = item.querySelector('div[style*="padding: 1.5rem; cursor: pointer"]');
+            if (header) {
+                header.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const isOpen = content.style.display === 'block';
+                    
+                    // Close all
+                    document.querySelectorAll('[style*="background: var(--surface-color)"] > div:nth-child(2)').forEach(c => {
+                        c.style.display = 'none';
+                    });
+                    
+                    // Open clicked
+                    if (!isOpen) {
+                        content.style.display = 'block';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
